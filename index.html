@@ -1,0 +1,22 @@
+<script>
+function begin() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("year").style.display = "block";
+
+  let count = 5;
+  const cd = document.getElementById("countdown");
+  cd.innerHTML = count;
+
+  let timer = setInterval(() => {
+    count--;
+    cd.innerHTML = count;
+
+    if (count === 0) {
+      clearInterval(timer);
+      document.getElementById("year").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      document.getElementById("music").play();
+    }
+  }, 1000);
+}
+</script>
